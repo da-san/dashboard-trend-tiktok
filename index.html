@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Dashboard trend TikTok — @acidsnakez.js</title>
+<style>
+:root{
+  --bg:#070d1f; --bg2:#0b1530; --panel:#0e1a3a; --panel2:#111f45;
+  --line:#1e3266; --line2:#2a4485;
+  --ink:#eef3ff; --muted:#9db1d8; --faint:#6b82b3;
+  --cyan:#22d3ee; --cyan2:#00e5ff; --magenta:#f472b6; --amber:#fbbf24; --green:#34d399;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:ui-rounded,"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 85% -5%,#12306b 0,transparent 55%),radial-gradient(700px 420px at -10% 30%,#0a2a4a 0,transparent 50%),var(--bg);color:var(--ink);line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--cyan)}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 18px 56px}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;padding:14px 0 20px;border-bottom:1px solid var(--line)}
+.handle{font-size:.85rem;color:var(--cyan);font-weight:700;letter-spacing:.04em}
+h1{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.08;margin:6px 0 8px;font-weight:900;letter-spacing:-.02em}
+h1 .hl{color:var(--cyan2);text-shadow:0 0 22px rgba(0,229,255,.45)}
+.sub{color:var(--muted);max-width:56ch;margin:0;font-size:.98rem}
+.scanbox{text-align:right;font-size:.85rem;color:var(--muted)}
+.scanbox strong{color:var(--ink);display:block;font-size:1rem}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:.8rem;color:var(--muted);margin-top:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat .n{font-size:1.7rem;font-weight:900;line-height:1}
+.stat .l{font-size:.78rem;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.stat .n.c{color:var(--cyan2)} .stat .n.p{color:var(--magenta)} .stat .n.a{color:var(--amber)}
+
+/* verdict */
+.verdict{background:linear-gradient(120deg,#0d2b52,#0e1a3a 60%);border:1px solid var(--line2);border-left:4px solid var(--cyan2);border-radius:var(--radius);padding:20px 22px;margin:4px 0 28px}
+.verdict .k{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan)}
+.verdict h2{margin:6px 0 6px;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.2}
+.verdict p{margin:0;color:var(--muted);max-width:70ch}
+.verdict .hook{margin-top:12px;background:rgba(0,229,255,.07);border:1px dashed rgba(34,211,238,.45);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.verdict .hook b{color:var(--cyan2)}
+
+h2.sec{font-size:1.3rem;margin:34px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2.sec small{font-size:.82rem;color:var(--faint);font-weight:500}
+.secnote{color:var(--muted);margin:0 0 16px;font-size:.92rem;max-width:72ch}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.filters button{min-height:40px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);border-radius:999px;padding:8px 16px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+.filters button:hover{color:var(--ink);border-color:var(--cyan)}
+.filters button[aria-pressed="true"]{background:var(--cyan2);color:#03222b;border-color:var(--cyan2)}
+
+/* ranking */
+.rank{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.row.top1{border-color:var(--cyan);background:linear-gradient(120deg,#10295a,var(--panel))}
+.pos{font-size:1.35rem;font-weight:900;color:var(--faint);text-align:center;padding-top:2px}
+.row.top1 .pos{color:var(--cyan2)}
+.row h3{margin:0 0 2px;font-size:1.02rem;line-height:1.3}
+.row .title{color:var(--cyan);font-size:.9rem;margin:0 0 4px}
+.row .hookline{color:var(--muted);font-size:.88rem;margin:0;font-style:italic}
+.cat{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:2px 9px;margin-bottom:7px}
+.score{text-align:right;min-width:86px}
+.score .pct{font-size:1.5rem;font-weight:900;line-height:1}
+.bar{height:9px;background:#0a1430;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:8px;width:150px;max-width:32vw}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0891b2,var(--cyan2));width:0;transition:width .8s ease}
+.hot{color:#fb7185}.warm{color:var(--amber)}.cool{color:var(--cyan)}
+.empty{display:none;background:var(--panel);border:1px dashed var(--line2);border-radius:var(--radius);padding:22px;text-align:center;color:var(--muted)}
+
+/* two col */
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{margin:0 0 4px;font-size:1.05rem}
+.card .cn{color:var(--muted);font-size:.88rem;margin:0 0 14px}
+
+/* chart */
+.chart{display:flex;flex-direction:column;gap:12px}
+.crow{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;font-size:.88rem}
+.crow .nm{color:var(--ink);font-weight:600}
+.crow .tr{height:20px;background:#0a1430;border-radius:6px;overflow:hidden}
+.crow .fl{height:100%;border-radius:6px;background:linear-gradient(90deg,#155e75,var(--cyan));width:0;transition:width .9s ease}
+.crow.star .fl{background:linear-gradient(90deg,#0e7490,var(--cyan2));box-shadow:0 0 14px rgba(0,229,255,.35)}
+.crow .v{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.insight{margin-top:16px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.35);border-radius:10px;padding:12px 14px;font-size:.9rem;color:#fde68a}
+.insight b{color:var(--amber)}
+
+/* plan */
+.plan{display:flex;flex-direction:column}
+.pday{display:grid;grid-template-columns:64px 1fr auto;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);align-items:center}
+.pday:last-child{border-bottom:0}
+.pday .d{font-weight:900;font-size:.95rem}
+.pday .d span{display:block;font-size:.72rem;color:var(--faint);font-weight:600}
+.pday .t{font-size:.92rem}
+.pday .t small{display:block;color:var(--muted);font-size:.8rem}
+.tag{font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.tag.done{background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.4)}
+.tag.next{background:rgba(0,229,255,.12);color:var(--cyan2);border:1px solid rgba(0,229,255,.4)}
+.tag.todo{background:var(--bg2);color:var(--muted);border:1px solid var(--line2)}
+
+/* formats */
+.formats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fmt{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.fmt .mult{font-size:1.6rem;font-weight:900;color:var(--magenta);line-height:1}
+.fmt h3{margin:8px 0 4px;font-size:1rem}
+.fmt p{margin:0;color:var(--muted);font-size:.88rem}
+
+.method{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:34px}
+.method h2{margin:0 0 8px;font-size:1.1rem}
+.method p{color:var(--muted);margin:0 0 8px;font-size:.92rem;max-width:78ch}
+.method p:last-child{margin-bottom:0}
+footer{margin-top:26px;color:var(--faint);font-size:.82rem;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+@media (max-width:760px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+  .formats{grid-template-columns:1fr}
+  .row{grid-template-columns:34px 1fr}
+  .score{grid-column:2;text-align:left;display:flex;align-items:center;gap:12px}
+  .score .pct{font-size:1.2rem}
+  .bar{margin-top:0;width:130px}
+  .scanbox{text-align:left}
+  .crow{grid-template-columns:96px 1fr 46px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <div class="handle">@acidsnakez.js · «sono nerd ma spiego robe»</div>
+      <h1>Quale post faccio <span class="hl">oggi?</span></h1>
+      <p class="sub">Classifica dei temi tech che la gente sta cercando adesso — da Reddit e dai social — ordinata per probabilità di funzionare sul tuo profilo.</p>
+    </div>
+    <div class="scanbox">
+      Ultima scansione
+      <strong>Giovedì 10 dicembre 2026</strong>
+      <span class="pill"><span class="dot"></span> Prossimo aggiornamento: domani alle 13:00</span>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Numeri del profilo">
+    <div class="stat"><div class="n">33</div><div class="l">Follower</div></div>
+    <div class="stat"><div class="n p">261</div><div class="l">Mi piace totali</div></div>
+    <div class="stat"><div class="n c">1.735</div><div class="l">Views del video migliore (JSON)</div></div>
+    <div class="stat"><div class="n a">≈ 8×</div><div class="l">Temi quotidiani vs solo-dev</div></div>
+  </section>
+
+  <section class="verdict" aria-label="Consiglio principale">
+    <div class="k">Da fare subito · Popolarità 92%</div>
+    <h2>«L'IA scrive il codice. E tu, che ci fai?»</h2>
+    <p>Il dubbio numero uno del momento: <em>imparare a programmare ha ancora senso, ora che c'è l'IA?</em> Su Reddit è la domanda che ritorna in quasi tutti i thread per principianti. Tu puoi rispondere da professionista che il codice lo scrive davvero — è il video con più potenziale della settimana, ed è già in piano per il 12 dicembre.</p>
+    <div class="hook"><b>Hook primi 3 secondi:</b> «L'IA scrive codice in 10 secondi. Allora perché le aziende cercano ancora programmatori?»</div>
+  </section>
+
+  <h2 class="sec">Classifica dei temi <small>10 temi dalla scansione del 10 dicembre</small></h2>
+  <p class="secnote">Tocca una categoria per filtrare. La percentuale è un indice stimato di popolarità (vedi il metodo in fondo): più è alta, più conviene farci un video adesso.</p>
+
+  <div class="filters" role="group" aria-label="Filtra per categoria" id="filters">
+    <button type="button" data-cat="all" aria-pressed="true">Tutte</button>
+    <button type="button" data-cat="IA e lavoro" aria-pressed="false">IA e lavoro</button>
+    <button type="button" data-cat="Sicurezza" aria-pressed="false">Sicurezza</button>
+    <button type="button" data-cat="Principianti" aria-pressed="false">Principianti</button>
+    <button type="button" data-cat="Privacy" aria-pressed="false">Privacy</button>
+    <button type="button" data-cat="Web spiegato" aria-pressed="false">Web spiegato</button>
+    <button type="button" data-cat="Formati" aria-pressed="false">Formati</button>
+    <button type="button" data-cat="Gaming tech" aria-pressed="false">Gaming tech</button>
+  </div>
+
+  <div class="rank" id="rank"></div>
+  <div class="empty" id="empty">Nessun tema in questa categoria nella scansione di oggi.</div>
+
+  <div class="grid2" style="margin-top:36px">
+    <section class="card" aria-label="Views dei video pubblicati">
+      <h3>I tuoi video: cosa ha funzionato</h3>
+      <p class="cn">Views per video pubblicato (Git escluso: esce l'11 dicembre).</p>
+      <div class="chart" id="chart"></div>
+      <div class="insight"><b>La lezione:</b> JSON (1.735) e Cookie (1.621) fanno circa <b>8 volte</b> le views di YAML (218) e Cloud (203). I temi che le persone incontrano ogni giorno battono quelli solo da sviluppatori — la classifica qui sopra è ordinata con questa regola.</div>
+    </section>
+
+    <section class="card" aria-label="Piano della settimana">
+      <h3>Piano 11 → 17 dicembre</h3>
+      <p class="cn">Un video al giorno, alternando temi caldi e serie «Cos'è davvero…?».</p>
+      <div class="plan">
+        <div class="pday"><div class="d">11/12<span>ven</span></div><div class="t">Cos'è Git (e GitHub)?<small>Video già programmato</small></div><span class="tag done">Programmato</span></div>
+        <div class="pday"><div class="d">12/12<span>sab</span></div><div class="t">L'IA scrive il codice. E tu, che ci fai?<small>Tema n. 1 · IA e lavoro · 92%</small></div><span class="tag next">Prossimo</span></div>
+        <div class="pday"><div class="d">13/12<span>dom</span></div><div class="t">Cos'è davvero il phishing (nel 2026)?<small>Tema n. 2 · Sicurezza · 90%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">14/12<span>lun</span></div><div class="t">Trova il bug in 10 secondi<small>Tema n. 9 · Formati · 68%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">15/12<span>mar</span></div><div class="t">Cos'è davvero un'API?<small>Tema n. 7 · Web spiegato · 76%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">16/12<span>mer</span></div><div class="t">Cos'è davvero una passkey?<small>Tema n. 6 · Sicurezza · 78%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">17/12<span>gio</span></div><div class="t">Come fa GTA a caricare una città intera?<small>Tema n. 10 · Gaming tech · 65%</small></div><span class="tag todo">In piano</span></div>
+      </div>
+    </section>
+  </div>
+
+  <h2 class="sec">Formati che stanno funzionando <small>moltiplicatori di reach osservati su TikTok tech questa settimana</small></h2>
+  <p class="secnote">Non solo cosa dire, ma come mostrarlo: questi quattro schemi stanno sovraperformando.</p>
+  <div class="formats">
+    <div class="fmt"><div class="mult">~33×</div><h3>Mockup animato per ogni punto</h3><p>Ogni elemento di una lista diventa una piccola scena animata sullo schermo, invece di un elenco parlato.</p></div>
+    <div class="fmt"><div class="mult">~18×</div><h3>«L'impostazione predefinita ti spia»</h3><p>Mostri un'impostazione attiva di default che raccoglie dati, poi la spegni in diretta. È il formato dietro al tema Privacy n. 4.</p></div>
+    <div class="fmt"><div class="mult">~12×</div><h3>Risultato nel primo secondo</h3><p>Apri con il risultato finale già visibile — niente intro, niente logo: lo spettatore capisce subito cosa otterrà.</p></div>
+    <div class="fmt"><div class="mult">IA</div><h3>Novità IA spaventosa → soluzione rapida</h3><p>Mostri cosa sa fare l'IA adesso (effetto wow/paura) e chiudi con la contromossa pratica in pochi secondi.</p></div>
+  </div>
+
+  <section class="method">
+    <h2>Come leggere la percentuale di popolarità</h2>
+    <p>È un <strong>indice stimato da 0 a 100</strong>, non una statistica misurata: combina quattro segnali raccolti nella scansione giornaliera — frequenza delle domande su Reddit, engagement sui social, formati TikTok che stanno performando e attualità del tema. Serve a confrontare i temi tra loro e decidere l'ordine di pubblicazione, non è una previsione di views.</p>
+    <p>Questa pagina mostra la scansione del <strong>10 dicembre 2026</strong>. A ogni nuova scansione delle <strong>13:00</strong> viene generata una versione aggiornata della pagina — temi nuovi in classifica e storico conservato — da ripubblicare su GitHub Pages: è un file statico e autonomo, senza backend.</p>
+  </section>
+
+  <footer>
+    <span>@acidsnakez.js — «sono nerd ma spiego robe»</span>
+    <span class="mono">$ ./prossimo-video --tema 1</span>
+  </footer>
+</div>
+
+<script>
+var TEMI = [
+ {n:1,tema:"Imparare a programmare ha ancora senso, ora che c'è l'IA?",titolo:"«L'IA scrive il codice. E tu, che ci fai?»",hook:"«L'IA scrive codice in 10 secondi. Allora perché le aziende cercano ancora programmatori?»",cat:"IA e lavoro",pct:92},
+ {n:2,tema:"Truffe e phishing potenziati dall'IA",titolo:"«Cos'è davvero il phishing (nel 2026)?»",hook:"«La mail della tua banca è scritta perfettamente. Ed è falsa.»",cat:"Sicurezza",pct:90},
+ {n:3,tema:"Da dove inizio a programmare?",titolo:"«Vuoi programmare? Parti da qui (non da un linguaggio)»",hook:"La domanda n. 1 di sempre su Reddit: il blocco vero è non riuscire a scrivere una riga senza tutorial.",cat:"Principianti",pct:88},
+ {n:4,tema:"Questa impostazione predefinita ti sta spiando",titolo:"«Il tuo telefono sa dove sei. Ecco dove spegnerlo»",hook:"Il formato «impostazione che ti spia» fa ~18× la reach abituale su TikTok tech questa settimana.",cat:"Privacy",pct:85},
+ {n:5,tema:"Vibe coding: codice scritto dall'IA senza capirlo",titolo:"«Cos'è davvero il vibe coding?»",hook:"Parola di moda + problema reale: il ponte perfetto verso il tema n. 1.",cat:"IA e lavoro",pct:83},
+ {n:6,tema:"Password, passkey e doppia verifica",titolo:"«Cos'è davvero una passkey?»",hook:"Tema quotidiano per tutti: entra nella fascia che sul tuo profilo rende ~8× i temi solo-dev.",cat:"Sicurezza",pct:78},
+ {n:7,tema:"API, DNS e perché un sito è lento",titolo:"«Cos'è davvero un'API?»",hook:"Continua la serie «Cos'è davvero…?» con un concetto che chiunque usa ogni giorno senza saperlo.",cat:"Web spiegato",pct:76},
+ {n:8,tema:"Docker spiegato con un'analogia",titolo:"«Cos'è davvero Docker?»",hook:"Funziona se l'analogia arriva nel primo secondo; tema più tecnico, da alternare a uno quotidiano.",cat:"Web spiegato",pct:70},
+ {n:9,tema:"Formato «Trova il bug in 10 secondi»",titolo:"Format interattivo: lo spettatore cerca l'errore prima della soluzione",hook:"I commenti con la risposta sono engagement puro: in piano lunedì 14/12.",cat:"Formati",pct:68},
+ {n:10,tema:"GTA VI e tecnologia dei videogiochi",titolo:"«Come fa GTA a caricare una città intera?»",hook:"Aggancio gaming per allargare il pubblico oltre i programmatori, chiude la settimana il 17/12.",cat:"Gaming tech",pct:65}
+];
+var VIEWS = [
+ {nm:"JSON",v:1735,star:true},{nm:"Cookie",v:1621,star:true},{nm:"Codici HTTP",v:323},{nm:"YAML",v:218},{nm:"Cloud",v:203}
+];
+function heat(p){return p>=88?'hot':(p>=76?'warm':'cool');}
+var rank=document.getElementById('rank');
+TEMI.forEach(function(t){
+  var d=document.createElement('article');
+  d.className='row'+(t.n===1?' top1':''); d.dataset.cat=t.cat;
+  d.innerHTML='<div class="pos">'+t.n+'</div><div><span class="cat">'+t.cat+'</span><h3>'+t.tema+'</h3><p class="title">Titolo proposto: '+t.titolo+'</p><p class="hookline">'+t.hook+'</p></div><div class="score"><div class="pct '+heat(t.pct)+'">'+t.pct+'%</div><div class="bar"><i data-w="'+t.pct+'"></i></div></div>';
+  rank.appendChild(d);
+});
+var chart=document.getElementById('chart'), max=1735;
+VIEWS.forEach(function(x){
+  var r=document.createElement('div'); r.className='crow'+(x.star?' star':'');
+  r.innerHTML='<span class="nm">'+x.nm+'</span><span class="tr"><span class="fl" data-w="'+Math.round(x.v/max*100)+'"></span></span><span class="v">'+x.v.toLocaleString('it-IT')+'</span>';
+  chart.appendChild(r);
+});
+function animate(scope){
+  scope.querySelectorAll('[data-w]').forEach(function(el,i){
+    setTimeout(function(){el.style.width=el.dataset.w+'%';},60+i*70);
+  });
+}
+animate(document);
+var btns=document.querySelectorAll('#filters button'), empty=document.getElementById('empty');
+btns.forEach(function(b){
+  b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true');
+    var cat=b.dataset.cat, shown=0;
+    document.querySelectorAll('#rank .row').forEach(function(r){
+      var ok=(cat==='all'||r.dataset.cat===cat);
+      r.style.display=ok?'':'none'; if(ok)shown++;
+    });
+    empty.style.display=shown?'none':'block';
+  });
+});
+</script>
+</body>
+</html>
