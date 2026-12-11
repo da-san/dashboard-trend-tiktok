@@ -142,7 +142,7 @@ footer{margin-top:26px;color:var(--faint);font-size:.82rem;display:flex;flex-wra
     </div>
     <div class="scanbox">
       Ultima scansione
-      <strong>Giovedì 10 dicembre 2026</strong>
+      <strong>Venerdì 11 dicembre 2026</strong>
       <span class="pill"><span class="dot"></span> Prossimo aggiornamento: domani alle 13:00</span>
     </div>
   </header>
@@ -155,48 +155,51 @@ footer{margin-top:26px;color:var(--faint);font-size:.82rem;display:flex;flex-wra
   </section>
 
   <section class="verdict" aria-label="Consiglio principale">
-    <div class="k">Da fare subito · Popolarità 92%</div>
-    <h2>«L'IA scrive il codice. E tu, che ci fai?»</h2>
-    <p>Il dubbio numero uno del momento: <em>imparare a programmare ha ancora senso, ora che c'è l'IA?</em> Su Reddit è la domanda che ritorna in quasi tutti i thread per principianti. Tu puoi rispondere da professionista che il codice lo scrive davvero — è il video con più potenziale della settimana, ed è già in piano per il 12 dicembre.</p>
-    <div class="hook"><b>Hook primi 3 secondi:</b> «L'IA scrive codice in 10 secondi. Allora perché le aziende cercano ancora programmatori?»</div>
+    <div class="k">Da fare subito · Popolarità 94%</div>
+    <h2>«Cos'è davvero Spotify Wrapped?»</h2>
+    <p>Da fare <strong>entro 48 ore</strong>: è il tema quotidiano di dicembre. L'hashtag #spotifywrapped è a 104M di views in Italia (+62%) e tutti stanno condividendo le loro statistiche — il momento perfetto per spiegare come Spotify le costruisce, in piano per domani 12 dicembre.</p>
+    <div class="hook"><b>Hook primi 3 secondi:</b> «Spotify sa quante volte hai ascoltato quella canzone alle 3 di notte. Ecco come.»</div>
   </section>
 
-  <h2 class="sec">Classifica dei temi <small>10 temi dalla scansione del 10 dicembre</small></h2>
+  <h2 class="sec">Classifica dei temi <small>10 temi dalla scansione dell'11 dicembre</small></h2>
   <p class="secnote">Tocca una categoria per filtrare. La percentuale è un indice stimato di popolarità (vedi il metodo in fondo): più è alta, più conviene farci un video adesso.</p>
 
   <div class="filters" role="group" aria-label="Filtra per categoria" id="filters">
     <button type="button" data-cat="all" aria-pressed="true">Tutte</button>
-    <button type="button" data-cat="IA e lavoro" aria-pressed="false">IA e lavoro</button>
+    <button type="button" data-cat="Quotidiano" aria-pressed="false">Quotidiano</button>
     <button type="button" data-cat="Sicurezza" aria-pressed="false">Sicurezza</button>
+    <button type="button" data-cat="IA e lavoro" aria-pressed="false">IA e lavoro</button>
     <button type="button" data-cat="Principianti" aria-pressed="false">Principianti</button>
-    <button type="button" data-cat="Privacy" aria-pressed="false">Privacy</button>
-    <button type="button" data-cat="Web spiegato" aria-pressed="false">Web spiegato</button>
     <button type="button" data-cat="Formati" aria-pressed="false">Formati</button>
     <button type="button" data-cat="Gaming tech" aria-pressed="false">Gaming tech</button>
   </div>
 
   <div class="rank" id="rank"></div>
   <div class="empty" id="empty">Nessun tema in questa categoria nella scansione di oggi.</div>
+  <div class="insight" style="margin-top:14px"><b>Rispetto al 10 dicembre:</b> saliti phishing 90→93%, passkey 78→82%, GTA 65→68%. Nuovi in classifica: Spotify Wrapped, agenti IA, deepfake / Hotel Lobby AI, prompt injection e calendario dell'Avvento tech. Docker esce dalla top 10.</div>
 
   <div class="grid2" style="margin-top:36px">
     <section class="card" aria-label="Views dei video pubblicati">
       <h3>I tuoi video: cosa ha funzionato</h3>
-      <p class="cn">Views per video pubblicato (Git escluso: esce l'11 dicembre).</p>
+      <p class="cn">Views per video pubblicato (Git escluso: esce oggi, 11 dicembre).</p>
       <div class="chart" id="chart"></div>
       <div class="insight"><b>La lezione:</b> JSON (1.735) e Cookie (1.621) fanno circa <b>8 volte</b> le views di YAML (218) e Cloud (203). I temi che le persone incontrano ogni giorno battono quelli solo da sviluppatori — la classifica qui sopra è ordinata con questa regola.</div>
     </section>
 
-    <section class="card" aria-label="Piano della settimana">
-      <h3>Piano 11 → 17 dicembre</h3>
-      <p class="cn">Un video al giorno, alternando temi caldi e serie «Cos'è davvero…?».</p>
+    <section class="card" aria-label="Piano dei prossimi giorni">
+      <h3>Piano 11 → 20 dicembre</h3>
+      <p class="cn">Un video al giorno: prima i temi che scadono (Wrapped, truffe di Natale), poi la mini-serie agenti.</p>
       <div class="plan">
         <div class="pday"><div class="d">11/12<span>ven</span></div><div class="t">Cos'è Git (e GitHub)?<small>Video già programmato</small></div><span class="tag done">Programmato</span></div>
-        <div class="pday"><div class="d">12/12<span>sab</span></div><div class="t">L'IA scrive il codice. E tu, che ci fai?<small>Tema n. 1 · IA e lavoro · 92%</small></div><span class="tag next">Prossimo</span></div>
-        <div class="pday"><div class="d">13/12<span>dom</span></div><div class="t">Cos'è davvero il phishing (nel 2026)?<small>Tema n. 2 · Sicurezza · 90%</small></div><span class="tag todo">In piano</span></div>
-        <div class="pday"><div class="d">14/12<span>lun</span></div><div class="t">Trova il bug in 10 secondi<small>Tema n. 9 · Formati · 68%</small></div><span class="tag todo">In piano</span></div>
-        <div class="pday"><div class="d">15/12<span>mar</span></div><div class="t">Cos'è davvero un'API?<small>Tema n. 7 · Web spiegato · 76%</small></div><span class="tag todo">In piano</span></div>
-        <div class="pday"><div class="d">16/12<span>mer</span></div><div class="t">Cos'è davvero una passkey?<small>Tema n. 6 · Sicurezza · 78%</small></div><span class="tag todo">In piano</span></div>
-        <div class="pday"><div class="d">17/12<span>gio</span></div><div class="t">Come fa GTA a caricare una città intera?<small>Tema n. 10 · Gaming tech · 65%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">12/12<span>sab</span></div><div class="t">Cos'è davvero Spotify Wrapped?<small>Tema n. 1 · Quotidiano · 94%</small></div><span class="tag next">Prossimo</span></div>
+        <div class="pday"><div class="d">13/12<span>dom</span></div><div class="t">Cos'è davvero il phishing (nel 2026)?<small>Tema n. 2 · Sicurezza · 93%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">14/12<span>lun</span></div><div class="t">Cos'è davvero un agente IA?<small>Tema n. 4 · IA e lavoro · 89%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">15/12<span>mar</span></div><div class="t">L'IA scrive il codice. E tu, che ci fai?<small>Tema n. 3 · IA e lavoro · 91%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">16/12<span>mer</span></div><div class="t">Cos'è davvero una passkey?<small>Tema n. 7 · Sicurezza · 82%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">17/12<span>gio</span></div><div class="t">Cos'è davvero un deepfake?<small>Tema n. 8 · Sicurezza · 80%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">18/12<span>ven</span></div><div class="t">Vuoi programmare? Parti da qui<small>Tema n. 5 · Principianti · 86%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">19/12<span>sab</span></div><div class="t">Cos'è davvero una prompt injection?<small>Tema n. 9 · Sicurezza · 77%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">20/12<span>dom</span></div><div class="t">Come fa GTA a caricare una città intera?<small>Tema n. 10 · Gaming tech · 68%</small></div><span class="tag todo">In piano</span></div>
       </div>
     </section>
   </div>
@@ -205,7 +208,7 @@ footer{margin-top:26px;color:var(--faint);font-size:.82rem;display:flex;flex-wra
   <p class="secnote">Non solo cosa dire, ma come mostrarlo: questi quattro schemi stanno sovraperformando.</p>
   <div class="formats">
     <div class="fmt"><div class="mult">~33×</div><h3>Mockup animato per ogni punto</h3><p>Ogni elemento di una lista diventa una piccola scena animata sullo schermo, invece di un elenco parlato.</p></div>
-    <div class="fmt"><div class="mult">~18×</div><h3>«L'impostazione predefinita ti spia»</h3><p>Mostri un'impostazione attiva di default che raccoglie dati, poi la spegni in diretta. È il formato dietro al tema Privacy n. 4.</p></div>
+    <div class="fmt"><div class="mult">~18×</div><h3>«L'impostazione predefinita ti spia»</h3><p>Mostri un'impostazione attiva di default che raccoglie dati, poi la spegni in diretta. È lo stesso meccanismo che rende condivisibili i video su truffe e impostazioni da spegnere.</p></div>
     <div class="fmt"><div class="mult">~12×</div><h3>Risultato nel primo secondo</h3><p>Apri con il risultato finale già visibile — niente intro, niente logo: lo spettatore capisce subito cosa otterrà.</p></div>
     <div class="fmt"><div class="mult">IA</div><h3>Novità IA spaventosa → soluzione rapida</h3><p>Mostri cosa sa fare l'IA adesso (effetto wow/paura) e chiudi con la contromossa pratica in pochi secondi.</p></div>
   </div>
@@ -213,7 +216,7 @@ footer{margin-top:26px;color:var(--faint);font-size:.82rem;display:flex;flex-wra
   <section class="method">
     <h2>Come leggere la percentuale di popolarità</h2>
     <p>È un <strong>indice stimato da 0 a 100</strong>, non una statistica misurata: combina quattro segnali raccolti nella scansione giornaliera — frequenza delle domande su Reddit, engagement sui social, formati TikTok che stanno performando e attualità del tema. Serve a confrontare i temi tra loro e decidere l'ordine di pubblicazione, non è una previsione di views.</p>
-    <p>Questa pagina mostra la scansione del <strong>10 dicembre 2026</strong>. A ogni nuova scansione delle <strong>13:00</strong> viene generata una versione aggiornata della pagina — temi nuovi in classifica e storico conservato — da ripubblicare su GitHub Pages: è un file statico e autonomo, senza backend.</p>
+    <p>Questa pagina mostra la scansione dell'<strong>11 dicembre 2026</strong>. A ogni nuova scansione delle <strong>13:00</strong> viene generata una versione aggiornata della pagina — temi nuovi in classifica e storico conservato — da ripubblicare su GitHub Pages: è un file statico e autonomo, senza backend.</p>
   </section>
 
   <footer>
@@ -224,16 +227,16 @@ footer{margin-top:26px;color:var(--faint);font-size:.82rem;display:flex;flex-wra
 
 <script>
 var TEMI = [
- {n:1,tema:"Imparare a programmare ha ancora senso, ora che c'è l'IA?",titolo:"«L'IA scrive il codice. E tu, che ci fai?»",hook:"«L'IA scrive codice in 10 secondi. Allora perché le aziende cercano ancora programmatori?»",cat:"IA e lavoro",pct:92},
- {n:2,tema:"Truffe e phishing potenziati dall'IA",titolo:"«Cos'è davvero il phishing (nel 2026)?»",hook:"«La mail della tua banca è scritta perfettamente. Ed è falsa.»",cat:"Sicurezza",pct:90},
- {n:3,tema:"Da dove inizio a programmare?",titolo:"«Vuoi programmare? Parti da qui (non da un linguaggio)»",hook:"La domanda n. 1 di sempre su Reddit: il blocco vero è non riuscire a scrivere una riga senza tutorial.",cat:"Principianti",pct:88},
- {n:4,tema:"Questa impostazione predefinita ti sta spiando",titolo:"«Il tuo telefono sa dove sei. Ecco dove spegnerlo»",hook:"Il formato «impostazione che ti spia» fa ~18× la reach abituale su TikTok tech questa settimana.",cat:"Privacy",pct:85},
- {n:5,tema:"Vibe coding: codice scritto dall'IA senza capirlo",titolo:"«Cos'è davvero il vibe coding?»",hook:"Parola di moda + problema reale: il ponte perfetto verso il tema n. 1.",cat:"IA e lavoro",pct:83},
- {n:6,tema:"Password, passkey e doppia verifica",titolo:"«Cos'è davvero una passkey?»",hook:"Tema quotidiano per tutti: entra nella fascia che sul tuo profilo rende ~8× i temi solo-dev.",cat:"Sicurezza",pct:78},
- {n:7,tema:"API, DNS e perché un sito è lento",titolo:"«Cos'è davvero un'API?»",hook:"Continua la serie «Cos'è davvero…?» con un concetto che chiunque usa ogni giorno senza saperlo.",cat:"Web spiegato",pct:76},
- {n:8,tema:"Docker spiegato con un'analogia",titolo:"«Cos'è davvero Docker?»",hook:"Funziona se l'analogia arriva nel primo secondo; tema più tecnico, da alternare a uno quotidiano.",cat:"Web spiegato",pct:70},
- {n:9,tema:"Formato «Trova il bug in 10 secondi»",titolo:"Format interattivo: lo spettatore cerca l'errore prima della soluzione",hook:"I commenti con la risposta sono engagement puro: in piano lunedì 14/12.",cat:"Formati",pct:68},
- {n:10,tema:"GTA VI e tecnologia dei videogiochi",titolo:"«Come fa GTA a caricare una città intera?»",hook:"Aggancio gaming per allargare il pubblico oltre i programmatori, chiude la settimana il 17/12.",cat:"Gaming tech",pct:65}
+ {n:1,tema:"Cos'è davvero Spotify Wrapped?",titolo:"«Spotify sa quante volte hai ascoltato quella canzone alle 3 di notte. Ecco come.»",hook:"Da fare entro 48 ore: è il tema quotidiano di dicembre (#spotifywrapped 104M views Italia, +62%).",cat:"Quotidiano",pct:94},
+ {n:2,tema:"Cos'è davvero il phishing (nel 2026)?",titolo:"«Il pacco è in giacenza per 1,99 €. No, non lo è: è la truffa di Natale.»",hook:"3 truffe con verifica da 5 secondi; advisory Google del 10/12, massima condivisibilità.",cat:"Sicurezza",pct:93},
+ {n:3,tema:"L'IA scrive il codice. E tu, che ci fai?",titolo:"«C'è chi non apre più l'editor da un anno. Eppure spedisce codice ogni giorno.»",hook:"Angolo nuovo: dirigere e revisionare gli agenti, raccontato da professionista.",cat:"IA e lavoro",pct:91},
+ {n:4,tema:"Cos'è davvero un agente IA?",titolo:"«Un chatbot risponde. Un agente agisce.»",hook:"Apre la mini-serie agenti: parola ovunque, definizione quasi mai.",cat:"IA e lavoro",pct:89},
+ {n:5,tema:"Vuoi programmare? Parti da qui (non da un linguaggio)",titolo:"«Se non sai prevedere la prossima riga, non hai capito il codice.»",hook:"Metodo CS50 + leggere il codice scritto dall'IA + costruire qualcosa di tuo.",cat:"Principianti",pct:86},
+ {n:6,tema:"12 giorni di tech di Natale (calendario dell'Avvento tech)",titolo:"«Casella 1: l'SMS che ti ruba la carta prima di Natale.»",hook:"Cornice per i video fino a Natale (#calendariodellavvento 33,6M views).",cat:"Formati",pct:84},
+ {n:7,tema:"Cos'è davvero una passkey?",titolo:"«Il sito falso può rubarti la password. La passkey no.»",hook:"Sequel-soluzione 2-3 giorni dopo il video sul phishing.",cat:"Sicurezza",pct:82},
+ {n:8,tema:"Cos'è davvero un deepfake? (Hotel Lobby AI)",titolo:"«Queste due persone non sono mai state in quello studio.»",hook:"Cavalca il trend video e spiega il rischio delle videochiamate false.",cat:"Sicurezza",pct:80},
+ {n:9,tema:"Cos'è davvero una prompt injection?",titolo:"«In questa pagina c'è un'istruzione che tu non vedi. Ma l'IA sì.»",hook:"Chiude la mini-serie agenti con il rischio e la regola «l'agente propone, tu approvi».",cat:"Sicurezza",pct:77},
+ {n:10,tema:"Come fa GTA a caricare una città intera?",titolo:"«Vice City viene caricata mentre guidi, un pezzo alla volta.»",hook:"Solo tecnica, niente spoiler (#gta6 1,6 miliardi di views).",cat:"Gaming tech",pct:68}
 ];
 var VIEWS = [
  {nm:"JSON",v:1735,star:true},{nm:"Cookie",v:1621,star:true},{nm:"Codici HTTP",v:323},{nm:"YAML",v:218},{nm:"Cloud",v:203}
@@ -243,7 +246,7 @@ var rank=document.getElementById('rank');
 TEMI.forEach(function(t){
   var d=document.createElement('article');
   d.className='row'+(t.n===1?' top1':''); d.dataset.cat=t.cat;
-  d.innerHTML='<div class="pos">'+t.n+'</div><div><span class="cat">'+t.cat+'</span><h3>'+t.tema+'</h3><p class="title">Titolo proposto: '+t.titolo+'</p><p class="hookline">'+t.hook+'</p></div><div class="score"><div class="pct '+heat(t.pct)+'">'+t.pct+'%</div><div class="bar"><i data-w="'+t.pct+'"></i></div></div>';
+  d.innerHTML='<div class="pos">'+t.n+'</div><div><span class="cat">'+t.cat+'</span><h3>'+t.tema+'</h3><p class="title">Hook: '+t.titolo+'</p><p class="hookline">'+t.hook+'</p></div><div class="score"><div class="pct '+heat(t.pct)+'">'+t.pct+'%</div><div class="bar"><i data-w="'+t.pct+'"></i></div></div>';
   rank.appendChild(d);
 });
 var chart=document.getElementById('chart'), max=1735;
