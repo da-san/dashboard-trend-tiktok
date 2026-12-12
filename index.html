@@ -136,32 +136,32 @@ footer{margin-top:26px;color:var(--faint);font-size:.82rem;display:flex;flex-wra
 
   <header class="top">
     <div>
-      <div class="handle">@acidsnakez.js · «sono nerd ma spiego robe»</div>
+      <div class="handle">@acidsnakez.js · $ ./spiego-il-tech.sh</div>
       <h1>Quale post faccio <span class="hl">oggi?</span></h1>
       <p class="sub">Classifica dei temi tech che la gente sta cercando adesso — da Reddit e dai social — ordinata per probabilità di funzionare sul tuo profilo.</p>
     </div>
     <div class="scanbox">
       Ultima scansione
-      <strong>Venerdì 11 dicembre 2026</strong>
+      <strong>Sabato 12 dicembre 2026</strong>
       <span class="pill"><span class="dot"></span> Prossimo aggiornamento: domani alle 13:00</span>
     </div>
   </header>
 
   <section class="stats" aria-label="Numeri del profilo">
-    <div class="stat"><div class="n">33</div><div class="l">Follower</div></div>
-    <div class="stat"><div class="n p">261</div><div class="l">Mi piace totali</div></div>
-    <div class="stat"><div class="n c">1.735</div><div class="l">Views del video migliore (JSON)</div></div>
-    <div class="stat"><div class="n a">≈ 8×</div><div class="l">Temi quotidiani vs solo-dev</div></div>
+    <div class="stat"><div class="n">39</div><div class="l">Follower</div></div>
+    <div class="stat"><div class="n p">286</div><div class="l">Mi piace totali</div></div>
+    <div class="stat"><div class="n c">1.854</div><div class="l">Views del video migliore (JSON)</div></div>
+    <div class="stat"><div class="n a">+1.305</div><div class="l">Views di YAML in un giorno</div></div>
   </section>
 
   <section class="verdict" aria-label="Consiglio principale">
-    <div class="k">Da fare subito · Popolarità 94%</div>
+    <div class="k">Oggi, 12 dicembre · Ultima chiamata · Popolarità 91%</div>
     <h2>«Cos'è davvero Spotify Wrapped?»</h2>
-    <p>Da fare <strong>entro 48 ore</strong>: è il tema quotidiano di dicembre. L'hashtag #spotifywrapped è a 104M di views in Italia (+62%) e tutti stanno condividendo le loro statistiche — il momento perfetto per spiegare come Spotify le costruisce, in piano per domani 12 dicembre.</p>
-    <div class="hook"><b>Hook primi 3 secondi:</b> «Spotify sa quante volte hai ascoltato quella canzone alle 3 di notte. Ecco come.»</div>
+    <p>È sceso dal 94% al 91% e il tema n. 1 di oggi sono le <strong>truffe di Natale (95%)</strong>, in piano per domani 13 dicembre. Ma Wrapped scade: questo weekend è l'ultima chiamata, quindi va fatto <strong>oggi</strong> — perché la tua canzone preferita non è quella che pensavi, con il dettaglio dei 30 secondi.</p>
+    <div class="hook"><b>Hook primi 3 secondi:</b> «Wrapped si è chiuso il 15 novembre.»</div>
   </section>
 
-  <h2 class="sec">Classifica dei temi <small>10 temi dalla scansione dell'11 dicembre</small></h2>
+  <h2 class="sec">Classifica dei temi <small>10 temi dalla scansione del 12 dicembre</small></h2>
   <p class="secnote">Tocca una categoria per filtrare. La percentuale è un indice stimato di popolarità (vedi il metodo in fondo): più è alta, più conviene farci un video adesso.</p>
 
   <div class="filters" role="group" aria-label="Filtra per categoria" id="filters">
@@ -171,35 +171,35 @@ footer{margin-top:26px;color:var(--faint);font-size:.82rem;display:flex;flex-wra
     <button type="button" data-cat="IA e lavoro" aria-pressed="false">IA e lavoro</button>
     <button type="button" data-cat="Principianti" aria-pressed="false">Principianti</button>
     <button type="button" data-cat="Formati" aria-pressed="false">Formati</button>
-    <button type="button" data-cat="Gaming tech" aria-pressed="false">Gaming tech</button>
   </div>
 
   <div class="rank" id="rank"></div>
   <div class="empty" id="empty">Nessun tema in questa categoria nella scansione di oggi.</div>
-  <div class="insight" style="margin-top:14px"><b>Rispetto al 10 dicembre:</b> saliti phishing 90→93%, passkey 78→82%, GTA 65→68%. Nuovi in classifica: Spotify Wrapped, agenti IA, deepfake / Hotel Lobby AI, prompt injection e calendario dell'Avvento tech. Docker esce dalla top 10.</div>
+  <div class="insight" style="margin-top:14px"><b>Rispetto all'11 dicembre:</b> saliti truffe di Natale 93→95% e prompt injection 77→80%. Nuovo GPT-6.3 Astra al 2° posto; rientra il formato «impostazione che ti spia». Sceso Spotify Wrapped 94→91%. Fuori dalla top 10: deepfake / Hotel Lobby AI e GTA VI.</div>
 
   <div class="grid2" style="margin-top:36px">
     <section class="card" aria-label="Views dei video pubblicati">
       <h3>I tuoi video: cosa ha funzionato</h3>
-      <p class="cn">Views per video pubblicato (Git escluso: esce oggi, 11 dicembre).</p>
+      <p class="cn">Views rilevate la sera dell'11 dicembre; Git è uscito l'11 dicembre.</p>
       <div class="chart" id="chart"></div>
-      <div class="insight"><b>La lezione:</b> JSON (1.735) e Cookie (1.621) fanno circa <b>8 volte</b> le views di YAML (218) e Cloud (203). I temi che le persone incontrano ogni giorno battono quelli solo da sviluppatori — la classifica qui sopra è ordinata con questa regola.</div>
+      <div class="insight"><b>La lezione aggiornata:</b> YAML è passato da 218 a <b>1.523 views in un giorno</b> (+1.305), quasi raggiungendo JSON (1.854) e Cookie (1.631). Non conta solo tema quotidiano vs solo-dev: conta anche <b>quando l'algoritmo ripropone un video già pubblicato</b> — da verificare se il video del giorno prima sale il giorno dopo.</div>
     </section>
 
     <section class="card" aria-label="Piano dei prossimi giorni">
-      <h3>Piano 11 → 20 dicembre</h3>
-      <p class="cn">Un video al giorno: prima i temi che scadono (Wrapped, truffe di Natale), poi la mini-serie agenti.</p>
+      <h3>Piano 12 → 24 dicembre</h3>
+      <p class="cn">Un video al giorno dentro la cornice «12 giorni di tech di Natale» (fino al 23/12): prima Wrapped che scade, poi le truffe di Natale e la mini-serie agenti.</p>
       <div class="plan">
-        <div class="pday"><div class="d">11/12<span>ven</span></div><div class="t">Cos'è Git (e GitHub)?<small>Video già programmato</small></div><span class="tag done">Programmato</span></div>
-        <div class="pday"><div class="d">12/12<span>sab</span></div><div class="t">Cos'è davvero Spotify Wrapped?<small>Tema n. 1 · Quotidiano · 94%</small></div><span class="tag next">Prossimo</span></div>
-        <div class="pday"><div class="d">13/12<span>dom</span></div><div class="t">Cos'è davvero il phishing (nel 2026)?<small>Tema n. 2 · Sicurezza · 93%</small></div><span class="tag todo">In piano</span></div>
-        <div class="pday"><div class="d">14/12<span>lun</span></div><div class="t">Cos'è davvero un agente IA?<small>Tema n. 4 · IA e lavoro · 89%</small></div><span class="tag todo">In piano</span></div>
-        <div class="pday"><div class="d">15/12<span>mar</span></div><div class="t">L'IA scrive il codice. E tu, che ci fai?<small>Tema n. 3 · IA e lavoro · 91%</small></div><span class="tag todo">In piano</span></div>
-        <div class="pday"><div class="d">16/12<span>mer</span></div><div class="t">Cos'è davvero una passkey?<small>Tema n. 7 · Sicurezza · 82%</small></div><span class="tag todo">In piano</span></div>
-        <div class="pday"><div class="d">17/12<span>gio</span></div><div class="t">Cos'è davvero un deepfake?<small>Tema n. 8 · Sicurezza · 80%</small></div><span class="tag todo">In piano</span></div>
-        <div class="pday"><div class="d">18/12<span>ven</span></div><div class="t">Vuoi programmare? Parti da qui<small>Tema n. 5 · Principianti · 86%</small></div><span class="tag todo">In piano</span></div>
-        <div class="pday"><div class="d">19/12<span>sab</span></div><div class="t">Cos'è davvero una prompt injection?<small>Tema n. 9 · Sicurezza · 77%</small></div><span class="tag todo">In piano</span></div>
-        <div class="pday"><div class="d">20/12<span>dom</span></div><div class="t">Come fa GTA a caricare una città intera?<small>Tema n. 10 · Gaming tech · 68%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">12/12<span>sab</span></div><div class="t">Cos'è davvero Spotify Wrapped?<small>Tema n. 3 · Quotidiano · 91% · ultima chiamata weekend</small></div><span class="tag next">Oggi</span></div>
+        <div class="pday"><div class="d">13/12<span>dom</span></div><div class="t">Cos'è davvero il phishing (nel 2026)?<small>Tema n. 1 · Sicurezza · 95%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">14/12<span>lun</span></div><div class="t">Cos'è davvero un agente IA che non si ferma?<small>Tema n. 2 · GPT-6.3 Astra · 93%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">15/12<span>mar</span></div><div class="t">Cos'è davvero un agente IA?<small>Tema n. 5 · IA e lavoro · 88%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">16/12<span>mer</span></div><div class="t">Cos'è davvero una passkey?<small>Tema n. 9 · Sicurezza · 81%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">17/12<span>gio</span></div><div class="t">Il tuo telefono sa dove sei. Ecco dove spegnerlo<small>Tema n. 6 · Sicurezza · 86%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">18/12<span>ven</span></div><div class="t">L'IA scrive il codice. E tu, che ci fai?<small>Tema n. 4 · IA e lavoro · 90%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">19/12<span>sab</span></div><div class="t">Vuoi programmare? Parti da qui (non da un linguaggio)<small>Tema n. 7 · Principianti · 85%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">20/12<span>dom</span></div><div class="t">Come fa GTA a caricare una città intera?<small>Fuori dalla top 10 di oggi · Gaming tech</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">21/12<span>lun</span></div><div class="t">Cos'è davvero una prompt injection?<small>Tema n. 10 · Sicurezza · 80%</small></div><span class="tag todo">In piano</span></div>
+        <div class="pday"><div class="d">24/12<span>gio</span></div><div class="t">Checklist sicurezza di Natale<small>Chiusura della cornice «12 giorni di tech di Natale»</small></div><span class="tag todo">In piano</span></div>
       </div>
     </section>
   </div>
@@ -216,30 +216,30 @@ footer{margin-top:26px;color:var(--faint);font-size:.82rem;display:flex;flex-wra
   <section class="method">
     <h2>Come leggere la percentuale di popolarità</h2>
     <p>È un <strong>indice stimato da 0 a 100</strong>, non una statistica misurata: combina quattro segnali raccolti nella scansione giornaliera — frequenza delle domande su Reddit, engagement sui social, formati TikTok che stanno performando e attualità del tema. Serve a confrontare i temi tra loro e decidere l'ordine di pubblicazione, non è una previsione di views.</p>
-    <p>Questa pagina mostra la scansione dell'<strong>11 dicembre 2026</strong>. A ogni nuova scansione delle <strong>13:00</strong> viene generata una versione aggiornata della pagina — temi nuovi in classifica e storico conservato — da ripubblicare su GitHub Pages: è un file statico e autonomo, senza backend.</p>
+    <p>Questa pagina mostra la scansione del <strong>12 dicembre 2026</strong>. A ogni nuova scansione delle <strong>13:00</strong> viene generata una versione aggiornata della pagina — temi nuovi in classifica e storico conservato — da ripubblicare su GitHub Pages: è un file statico e autonomo, senza backend.</p>
   </section>
 
   <footer>
-    <span>@acidsnakez.js — «sono nerd ma spiego robe»</span>
+    <span>@acidsnakez.js — $ ./spiego-il-tech.sh</span>
     <span class="mono">$ ./prossimo-video --tema 1</span>
   </footer>
 </div>
 
 <script>
 var TEMI = [
- {n:1,tema:"Cos'è davvero Spotify Wrapped?",titolo:"«Spotify sa quante volte hai ascoltato quella canzone alle 3 di notte. Ecco come.»",hook:"Da fare entro 48 ore: è il tema quotidiano di dicembre (#spotifywrapped 104M views Italia, +62%).",cat:"Quotidiano",pct:94},
- {n:2,tema:"Cos'è davvero il phishing (nel 2026)?",titolo:"«Il pacco è in giacenza per 1,99 €. No, non lo è: è la truffa di Natale.»",hook:"3 truffe con verifica da 5 secondi; advisory Google del 10/12, massima condivisibilità.",cat:"Sicurezza",pct:93},
- {n:3,tema:"L'IA scrive il codice. E tu, che ci fai?",titolo:"«C'è chi non apre più l'editor da un anno. Eppure spedisce codice ogni giorno.»",hook:"Angolo nuovo: dirigere e revisionare gli agenti, raccontato da professionista.",cat:"IA e lavoro",pct:91},
- {n:4,tema:"Cos'è davvero un agente IA?",titolo:"«Un chatbot risponde. Un agente agisce.»",hook:"Apre la mini-serie agenti: parola ovunque, definizione quasi mai.",cat:"IA e lavoro",pct:89},
- {n:5,tema:"Vuoi programmare? Parti da qui (non da un linguaggio)",titolo:"«Se non sai prevedere la prossima riga, non hai capito il codice.»",hook:"Metodo CS50 + leggere il codice scritto dall'IA + costruire qualcosa di tuo.",cat:"Principianti",pct:86},
- {n:6,tema:"12 giorni di tech di Natale (calendario dell'Avvento tech)",titolo:"«Casella 1: l'SMS che ti ruba la carta prima di Natale.»",hook:"Cornice per i video fino a Natale (#calendariodellavvento 33,6M views).",cat:"Formati",pct:84},
- {n:7,tema:"Cos'è davvero una passkey?",titolo:"«Il sito falso può rubarti la password. La passkey no.»",hook:"Sequel-soluzione 2-3 giorni dopo il video sul phishing.",cat:"Sicurezza",pct:82},
- {n:8,tema:"Cos'è davvero un deepfake? (Hotel Lobby AI)",titolo:"«Queste due persone non sono mai state in quello studio.»",hook:"Cavalca il trend video e spiega il rischio delle videochiamate false.",cat:"Sicurezza",pct:80},
- {n:9,tema:"Cos'è davvero una prompt injection?",titolo:"«In questa pagina c'è un'istruzione che tu non vedi. Ma l'IA sì.»",hook:"Chiude la mini-serie agenti con il rischio e la regola «l'agente propone, tu approvi».",cat:"Sicurezza",pct:77},
- {n:10,tema:"Come fa GTA a caricare una città intera?",titolo:"«Vice City viene caricata mentre guidi, un pezzo alla volta.»",hook:"Solo tecnica, niente spoiler (#gta6 1,6 miliardi di views).",cat:"Gaming tech",pct:68}
+ {n:1,tema:"Cos'è davvero il phishing (nel 2026)?",titolo:"«Il pacco è fermo e manca il numero civico? No: è la truffa di Natale.»",hook:"Truffe di Natale: le 9 regole del Garante e il finto pacco GLS/BRT/SDA. 3 messaggi veri, verifica da 5 secondi: «mandalo a chi aspetta un pacco».",cat:"Sicurezza",pct:95},
+ {n:2,tema:"Cos'è davvero un agente IA che non si ferma?",titolo:"«Gli dai un compito la sera. La mattina ha finito.»",hook:"GPT-6.3 Astra: l'IA che lavora da sola per un giorno (e non sempre chiede il permesso). Niente benchmark, angolo quotidiano: «l'agente propone, tu approvi».",cat:"IA e lavoro",pct:93},
+ {n:3,tema:"Cos'è davvero Spotify Wrapped?",titolo:"«Wrapped si è chiuso il 15 novembre.»",hook:"Perché la tua canzone preferita non è quella che pensavi. Ultima chiamata nel weekend, con il dettaglio dei 30 secondi: in piano oggi, 12 dicembre.",cat:"Quotidiano",pct:91},
+ {n:4,tema:"L'IA scrive il codice. E tu, che ci fai?",titolo:"«C'è chi non apre più l'editor da un anno. Eppure spedisce codice ogni giorno.»",hook:"Vale ancora imparare a programmare, anche se non vuoi fare il programmatore: pubblico allargato ai non-sviluppatori.",cat:"IA e lavoro",pct:90},
+ {n:5,tema:"Cos'è davvero un agente IA?",titolo:"«Un chatbot risponde. Un agente agisce.»",hook:"Apre la mini-serie agenti: parola ovunque, definizione quasi mai.",cat:"IA e lavoro",pct:88},
+ {n:6,tema:"Il tuo telefono sa dove sei. Ecco dove spegnerlo",titolo:"«Questa impostazione predefinita ti sta spiando.»",hook:"Mostra l'impostazione attiva di default che raccoglie i dati, poi spegnila in diretta.",cat:"Sicurezza",pct:86},
+ {n:7,tema:"Vuoi programmare? Parti da qui (non da un linguaggio)",titolo:"«Se non sai prevedere la prossima riga, non hai capito il codice.»",hook:"Da dove inizio a programmare nell'era IA: metodo CS50 + leggere il codice scritto dall'IA + costruire qualcosa di tuo.",cat:"Principianti",pct:85},
+ {n:8,tema:"12 giorni di tech di Natale (calendario dell'Avvento tech)",titolo:"«Casella 1: l'SMS che ti ruba la carta prima di Natale.»",hook:"Cornice per i video fino al 23/12, con la checklist sicurezza il 24/12.",cat:"Formati",pct:83},
+ {n:9,tema:"Cos'è davvero una passkey?",titolo:"«Il sito falso può rubarti la password. La passkey no.»",hook:"La password sta morendo: sequel-soluzione dopo il video sul phishing.",cat:"Sicurezza",pct:81},
+ {n:10,tema:"Cos'è davvero una prompt injection?",titolo:"«In questa pagina c'è un'istruzione che tu non vedi. Ma l'IA sì.»",hook:"Istruzioni nascoste che l'IA legge e tu no: chiude la mini-serie agenti con la regola «l'agente propone, tu approvi».",cat:"Sicurezza",pct:80}
 ];
 var VIEWS = [
- {nm:"JSON",v:1735,star:true},{nm:"Cookie",v:1621,star:true},{nm:"Codici HTTP",v:323},{nm:"YAML",v:218},{nm:"Cloud",v:203}
+ {nm:"JSON",v:1854,star:true},{nm:"Cookie",v:1631,star:true},{nm:"YAML",v:1523,star:true},{nm:"Codici HTTP",v:331},{nm:"Git",v:246},{nm:"Cloud",v:213}
 ];
 function heat(p){return p>=88?'hot':(p>=76?'warm':'cool');}
 var rank=document.getElementById('rank');
@@ -249,7 +249,7 @@ TEMI.forEach(function(t){
   d.innerHTML='<div class="pos">'+t.n+'</div><div><span class="cat">'+t.cat+'</span><h3>'+t.tema+'</h3><p class="title">Hook: '+t.titolo+'</p><p class="hookline">'+t.hook+'</p></div><div class="score"><div class="pct '+heat(t.pct)+'">'+t.pct+'%</div><div class="bar"><i data-w="'+t.pct+'"></i></div></div>';
   rank.appendChild(d);
 });
-var chart=document.getElementById('chart'), max=1735;
+var chart=document.getElementById('chart'), max=1854;
 VIEWS.forEach(function(x){
   var r=document.createElement('div'); r.className='crow'+(x.star?' star':'');
   r.innerHTML='<span class="nm">'+x.nm+'</span><span class="tr"><span class="fl" data-w="'+Math.round(x.v/max*100)+'"></span></span><span class="v">'+x.v.toLocaleString('it-IT')+'</span>';
